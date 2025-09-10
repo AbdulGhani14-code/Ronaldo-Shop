@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<html lang="id">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>FABRIANO SHOP</title>
+  <style>
+
+    body {
+
+      margin:0;
+
+      font-family:'Verdana', sans-serif;
+
+      background:linear-gradient(180deg,#0e1b12,#1e3b24,#0e1b12);
+
+      background-size:400% 400%;
+
+      animation:gradientShift 12s ease infinite, fadeInBody 2s ease forwards;
+
+      color:#e7fbe7;
+
+      line-height:1.7;
+
+      overflow-x:hidden;
+
+      opacity:0;
+
+    }
+
+    @keyframes gradientShift { 
+
+      0% {background-position:0% 50%;} 
+
+      50% {background-position:100% 50%;} 
+
+      100% {background-position:0% 50%;} 
+
+    }
+
+    @keyframes fadeInBody { from { opacity:0; } to { opacity:1; } }
+
+    header, section, footer { position:relative; z-index:1; }
+
+    h1, h2, p { transition: transform 0.3s ease, color 0.3s ease; }
+
+    h1:hover, h2:hover { transform: scale(1.05); color:#9eff9e; }
+
+    p:hover { transform: translateX(5px); color:#d1ffd1; }
+
+    /* Artikel dengan outline RGB tipis */
+
+    article {
+
+      background:#1c4a2b;
+
+      border:3px solid transparent;
+
+      border-image: linear-gradient(90deg, #ff1b6b, #ff8a00, #7cffcb, #45caff, #b967ff) 1;
+
+      box-shadow:0 0 12px rgba(0,0,0,0.6);
+
+      padding:20px;
+
+      margin-bottom:30px;
+
+      transition:background 0.3s ease, box-shadow 0.3s ease;
+
+      opacity:0;
+
+      transform:translateY(20px);
+
+      animation:fadeInArticle 1.8s ease forwards;
+
+    }
+
+    article:hover {
+
+      background:#256d3e;
+
+      box-shadow:0 0 18px rgba(144,255,144,0.8);
+
+    }
+
+    @keyframes fadeInArticle {
+
+      from { opacity:0; transform:translateY(20px);}
+
+      to { opacity:1; transform:translateY(0);}
+
+    }
+
+    /* Outline */
+
+    @keyframes rgbShift {
+
+      0% { border-image-source: linear-gradient(90deg,#ff1b6b,#ff8a00,#7cffcb); }
+
+      33% { border-image-source: linear-gradient(90deg,#45caff,#b967ff,#ff1b6b); }
+
+      66% { border-image-source: linear-gradient(90deg,#ff8a00,#fff94c,#7cffcb); }
+
+      100% { border-image-source: linear-gradient(90deg,#ff1b6b,#ff8a00,#7cffcb); }
+
+    }
+
+    article {
+
+      animation: fadeInArticle 1.5s ease forwards, rgbShift 6s linear infinite;
+
+    }
+
+    .social-links a { 
+
+      color:#c9e9c9; 
+
+      margin:0 10px; 
+
+      text-decoration:none; 
+
+      font-weight:bold; 
+
+      transition:color 0.3s ease, text-shadow 0.3s ease; 
+
+    }
+
+    .social-links a:hover { color:#9eff9e; text-shadow:0 0 8px rgba(144,255,144,0.8); }
+
+    .profile-pic { 
+
+      width:120px; height:120px; border-radius:50%; 
+
+      border:4px solid #0a1c11; box-shadow:0 4px 12px rgba(0,0,0,0.6); 
+
+      margin-bottom:16px; object-fit:cover;
+
+    }
+
+    /* Scroll */
+
+    #scrollTopBtn {
+
+      display:none;
+
+      position:fixed;
+
+      bottom:30px;
+
+      right:30px;
+
+      z-index:99;
+
+      background:#1c4a2b;
+
+      border:3px solid #0a1c11;
+
+      color:#c9e9c9;
+
+      padding:12px 18px;
+
+      font-weight:bold;
+
+      border-radius:8px;
+
+      cursor:pointer;
+
+      box-shadow:0 6px 0 #0a1c11;
+
+      transition:transform 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+
+    }
+
+    #scrollTopBtn:hover { transform:scale(1.1); box-shadow:0 8px 12px rgba(0,0,0,0.6); color:#9eff9e; text-shadow:0 0 8px rgba(144,255,144,0.8); }
+
+    /* Menu */
+
+    nav.menu{
+
+      background:#2b5a35;
+
+      border-bottom:4px solid #0a1c11;
+
+      display:flex;
+
+      justify-content:center;
+
+      gap:24px;
+
+      padding:12px;
+
+      position:sticky;
+
+      top:50px;
+
+      z-index:900;
+
+    }
+
+    nav.menu a{
+
+      color:#e7fbe7;
+
+      text-decoration:none;
+
+      font-weight:bold;
+
+      padding:8px 16px;
+
+      border:3px solid #0a1c11;
+
+      background:#1c4a2b;
+
+      box-shadow:0 4px 0 #0a1c11;
+
+      transition: all 0.3s ease;
+
+    }
+
+    nav.menu a:hover{
+
+      color:#9eff9e;
+
+      box-shadow:0 0 10px rgba(144,255,144,0.8);
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header style="position:sticky;top:0;z-index:1000;background:#1a3a23;border-bottom:4px solid #2d5a36;display:flex;align-items:center;justify-content:center;padding:14px 16px;">
+
+    <h1 style="margin:0;font-size:22px;letter-spacing:1px;">Fabriano Shop</h1>
+
+  </header>
+
+  <!-- Menu -->
+
+  <nav class="menu">
+
+    <a href="#Spaghetti Carbonara">Spaghetti Carbonara</a>
+
+    <a href="#Corn Dog">Corn Dog</a>
+
+    <a href="#Souffle Pancake">Souffle Pancake</a>
+
+  </nav>
+  <section style="min-height:50vh;sectiondisplay:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 16px;position:relative;">
+
+    <img src="https://cdn.discordapp.com/attachments/1309879026625544206/1412223030058287185/IMG-20250621-WA0015.jpg?ex=68b782b0&is=68b63130&hm=18a276f3106cb798ed24f6ebdc3c4bc950f098b8d3c1fd7d4663c0d6f574daef&" alt="Foto Profil" class="profile-pic">
+
+     <div style="max-width:800px;background:#1c4a2b;border:3px solid #0a1c11;box-shadow:0 6px 0 #0a1c11;padding:24px;">
+
+      <h2>Welcome to 'FABRIANO SHOP'</h2>
+
+      <p>Toko ini menjual makanan-makanan zaman now dengan rasanya yang sangat enak dan juga harganya juga sangat enak di kantong</p>
+
+       </div>
+
+  </section>
+
+  <section style="padding:40px 16px;max-width:900px;margin:auto;">
+
+    <article id="Spaghetti Carbonara">
+
+      <h2>Spaghetti Carbonara</h2>
+       <img src="https://cdn.discordapp.com/attachments/1309879026625544206/1412233687533228092/images_2.jpg?ex=68b78c9d&is=68b63b1d&hm=1ad2614dd5fbad4639f12164320772439b438a894b6a4e63898f27d6a4baecfa&" alt="Foto Profil" class="profile-pic";/>
+
+      <p>Carbonara adalah hidangan pasta yang terbuat dari daging babi olahan berlemak, keju keras, telur, garam, dan lada hitam. Hidangan ini merupakan hidangan khas wilayah Lazio di Italia. Hidangan ini mendapatkan bentuk dan nama modernnya pada pertengahan abad ke-20. Keju yang digunakan biasanya adalah pecorino romano.</p>  
+
+    </article>
+
+    <article id="Corn Dog">
+
+      <h2>Corn Dog</h2>
+      <img src="https://cdn.discordapp.com/attachments/1309879026625544206/1412233687210397746/Corndog.jpg?ex=68b78c9d&is=68b63b1d&hm=a25a79ff47087503a066afbd47570be4a3e5ace30e7b5d553650ea4a8bb63cd9&" alt="Foto Profil" class="profile-pic";/>
+
+      <p>Corn dog adalah sosis goreng tepung jagung yang ditusuk dan dilapisi adonan tepung jagung tebal. Meskipun secara tradisional identik dengan masakan Amerika, variasinya telah menjadi jajanan kaki lima yang populer di banyak negara lain. Asal usul corn dog masih diperdebatkan, tetapi mulai populer di pekan raya dan karnaval negara bagian di Amerika Serikat sekitar tahun 1940-an.</p>
+
+    </article>
+
+    <article id="Souffle Pancake">
+      
+      <h2>Souffle Pancake</h2>
+      <img src="https://cdn.discordapp.com/attachments/1309879026625544206/1412295912402845736/images_4.jpg?ex=68b7c690&is=68b67510&hm=4b089e2c59e7049f9a624a16ac52e32df86596c82397f760bba56d6a994249d0&" alt="Foto Profil" class="profile-pic";/>
+    
+      <p>Souffle Pancake adalah sejenis panekuk Jepang yang terkenal karena teksturnya yang tinggi, mengembang, dan lembut. Teksturnya yang ringan dan kenyal dicapai dengan teknik yang mirip dengan membuat soufflé, yaitu putih telur dikocok hingga kaku, lalu diaduk perlahan ke dalam adonan panekuk.</p>
+    </article>
+
+  </section>
+
+  <footer style="background:#1a3a23;border-top:6px solid #0a1c11;padding:20px 14px;text-align:center;color:#c9e9c9;">
+
+    <div>© <span id="year"></span> 'FABRIANO SHOP' for contact information :</div>
+
+    <div class="social-links" style="margin-top:15px;">
+
+      <a href="https://www.instagram.com/drwoald?igsh=NG14ZGVkenY0ajM3" target="_blank">Instagram</a>
+
+      <a href="https://www.tiktok.com/@drwaldo_?_t=ZS-8zNW3ywBD9e&_r=1" target="_blank">TikTok</a>
+      
+      <div class="text-center:center;">
+      
+      <a href=tel:"+6281284694838">
+      📞CP: +62 812-8469-4838</a>
+        </div>
+
+    </div>
+
+
+  </footer>
+
+  <button id="scrollTopBtn">↑</button>
+
+  <script>
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    window.onscroll = function() {
+
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+
+        scrollBtn.style.display = "block";
+
+      } else {
+
+        scrollBtn.style.display = "none";
+
+      }
+
+    };
+
+    scrollBtn.onclick = function(){ window.scrollTo({top:0, behavior:'smooth'}); };
+
+  </script>
+
+</body>
+
+</html>
+<!-- partial -->
+  
+</body>
+</html>
